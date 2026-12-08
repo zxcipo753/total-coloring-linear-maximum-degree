@@ -1,0 +1,1405 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.03in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{inkblue}{RGB}{28,69,95}
+\definecolor{tealpath}{RGB}{19,101,100}
+\definecolor{umberpath}{RGB}{146,77,36}
+\hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  pdftitle={Total coloring graphs of linear maximum degree},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Total coloring of finite simple graphs},
+  pdfkeywords={total coloring, prescribed edge palettes, odd walks, triangle decomposition}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\partline}[1]{\par\addvspace{1.1\baselineskip}\noindent
+  {\large\scshape #1}\par\nobreak\smallskip\hrule\nobreak}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Total coloring graphs of linear maximum degree}
+\author{\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}%
+  \thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}
+  {\texttt{qianpeng@student.unimelb.edu.au}}. ORCID 0009-0009-2486-2485.}
+  \qquad \href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}%
+  \thanks{ORCID 0009-0008-3096-1669.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $\varepsilon>0$, every sufficiently large $n$-vertex simple graph
+of maximum degree $\Delta\ge\varepsilon n$ has a total coloring with
+$\Delta+2$ colors. This proves the Total Coloring Conjecture at every fixed
+positive maximum-degree fraction, with unrestricted minimum degree and
+clique number. We embed the graph in a regular graph of order $O_\varepsilon(\Delta)$
+and balance one exterior edge coloring across the pieces of a sparse-cut
+decomposition. Vertex colors and one unused color at each vertex then give
+compatible edge palettes in every piece. We give a self-contained variant of
+the prescribed-palette argument of Chen, Folz and Shan, using a rooted
+odd-walk correction and the pseudorandom matching theorem of Ehard, Glock
+and Joos.
+\end{abstract}
+\begin{center}\small
+\textit{MSC 2020.} 05C15 (primary), 05C70 (secondary).
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+A total coloring assigns colors to vertices and edges so that adjacent
+vertices, incident edges, and each edge and its endpoints receive distinct
+colors. Write $\chi''(G)$ for the least number of colors needed.
+\begin{theorem}\label{th:total}
+For every $\varepsilon>0$ there is $n_0=n_0(\varepsilon)$ such that every
+finite simple graph $G$ on $n\ge n_0$ vertices with $\Delta(G)\ge\varepsilon n$
+satisfies $\chi''(G)\le\Delta(G)+2$.
+\end{theorem}
+The clique number is unrestricted, the minimum degree may be zero, the
+graph may be disconnected, and either parity of $n$ is allowed. Even
+complete graphs show sharpness. In a total coloring of $K_{2t}$ with $2t$
+colors, a given color would occur at one vertex and on a matching covering
+the other $2t-1$ vertices.
+
+Behzad~\cite{behzad} and Vizing~\cite{vizing-total} conjectured the bound
+in Theorem~\ref{th:total} for all simple graphs. Put $d=\Delta(G)$. Molloy
+and Reed~\cite{molloy} proved an upper bound of $d+O(1)$, with $d+10^{26}$
+for sufficiently large $d$. Hilton and Hind~\cite{hilton} obtained $d+2$
+when $d\ge3n/4$. Dalal, McDonald and Shan~\cite{dalal} proved the general
+bound $d+2\lceil n/(d+1)\rceil$ and the sharp additive bound for sufficiently
+large regular graphs of degree at least $(1+\xi)n/2$, for each fixed
+$\xi>0$. Henderschedt, McDonald and Shan~\cite{henderschedt} obtained the
+latter conclusion under $\delta(G)\ge(1+\xi)n/2$.
+
+Chen, Folz and Shan~\cite[Theorem~1.1 and Corollary~1.2]{conform} give
+a characterization of $(d+1)$-total colorability for sufficiently large graphs
+with $d\ge(n+1)/2$, proving the corrected Conformability Conjecture in that
+range. They deduce the $d+2$ bound when $d\ge(n-1)/2$. Our earlier
+preprint~\cite{peng} gives $d+2$ throughout the linear-degree range for
+$K_r$-free graphs with $r$ fixed. The new range in Theorem~\ref{th:total}
+includes every fixed fraction below one half even in the presence of
+cliques of unbounded order.
+
+\subsection{Prescribing the unused colors}
+After coloring the exterior of a piece, we must realize the prescribed
+unused colors at each vertex. Each color class covers an even number of
+vertices, and in a bipartite piece it covers equally many on each shore.
+For nearly full palettes, Chen, Folz and Shan proved sufficiency under
+the following walk condition~\cite[Theorem~2.3]{overfull}.
+
+\begin{theorem}[Prescribed edge palettes]\label{th:palette}
+Fix $b>0$ and an odd integer $\ell\ge3$. There are $\eta=\eta(b,\ell)>0$
+and $m_0=m_0(b,\ell)$ with the following property. Let $H$ be a finite
+simple graph, let $Q$ be a set of $q$ colors, and assign $P_v\subseteq Q$
+to each $v\in V(H)$. Use either of the following conventions.
+\begin{itemize}
+\item In the ordinary case put $m=|V(H)|$. Every ordered pair of vertices
+is admissible, including $(v,v)$. Each color belongs to an even number of
+palettes and is missing from at most $\eta m$ palettes.
+\item In the bipartite case specify two nonempty shores and let $m$ be
+the order of the larger shore. A pair on opposite shores is admissible.
+Each color belongs to equally many palettes on the two shores and is
+missing from at most $\eta m$ palettes on each shore.
+\end{itemize}
+Suppose $m\ge m_0$, each admissible pair has at least $bm^{\ell-1}$ walks
+of length $\ell$, and every vertex satisfies
+\[
+             |P_v|=d_H(v),\qquad q-|P_v|\le\eta m .
+\]
+Then $H$ has a proper edge coloring in which the colors incident to $v$
+are exactly $P_v$.
+\end{theorem}
+
+In the difference coloring of a complete graph on $\mathbb F_2^k$, two
+fixed colors connect only four vertices at a time, however well the graph
+itself mixes. In $K_{s,s}$ with three pendant edges at each vertex and
+$q=s+5$, precoloring the pendants from disjoint half-palettes on opposite
+shores forces $3s$ omissions from one half on the other shore, where only
+$2s$ vertex and spare slots are available.
+Even a balanced remainder can consist of two edges whose endpoints request
+different colors. We therefore balance the exterior across all pieces before
+prescribing vertex colors, and reserve paths that can pair requests across
+different edges.
+
+\subsection{Plan and antecedents}
+Part~I reduces Theorem~\ref{th:total} to Theorem~\ref{th:palette}.
+The reduction builds on the range-two signed incidence bound for one pair of sets from
+Chen, Folz and Shan~\cite[Lemma~6.1]{conform}, the swap argument for
+prescribed multiplicities in their Lemma~3.2, and their use of a single
+marker for an exceptional vertex in the proof of their Theorem~2.6.
+Our exterior coloring has to work simultaneously for a bounded family of
+ordinary pieces and pairs of shores, with one distinct marker per remaining
+exception. Sections~\ref{sec:exterior} and~\ref{sec:labels} give the
+simultaneous balancing and the order in which the markers can be placed.
+
+Part~II (Sections~\ref{sec:network}--\ref{sec:reserve}) is a self-contained
+variant of the proof of Chen, Folz and Shan~\cite[Theorem~2.3 and
+Section~5]{overfull}, restated in~\cite[Theorem~3.1]{conform}. Their
+Section~5 credits an earlier manuscript of Folz. We follow their cube
+routing and bucket construction, directed lift and private path switches,
+and their bipartite fractional correction and reservoir completion.
+We use integral half-flows, five-circuits and buffered square exchanges,
+correct the ordinary weights along rooted odd walks, and replace their
+random greedy step by the published matching theorem of Ehard, Glock and
+Joos~\cite[Theorem~1.2]{matching}. All palette, balancing and assignment
+results used from the two preprints are proved here.
+
+\partline{Part I. Reduction to prescribed edge palettes}
+\section{Regular completion, sparse cuts and walks}\label{sec:pieces}
+Fix $0<\varepsilon<1$, put $K=1/\varepsilon$ and $K_*=2(K+1)$.
+For $\varepsilon\ge1$ the hypothesis of Theorem~\ref{th:total} is empty.
+The first step gives the two missing colors at a vertex a uniform meaning
+throughout the proof.
+
+\begin{lemma}\label{lem:regular}
+Every $n$-vertex graph of maximum degree $d\ge\varepsilon n$ is an induced
+subgraph of a simple $d$-regular graph $G^*$ on $2(n+d)\le K_*d$ vertices.
+\end{lemma}
+\begin{proof}
+Take two copies of $G$ and add $d$ isolated vertices to each copy. On both
+sides let $s_i$ be the deficit from $d$ of vertex $i$. Join a source to the
+left vertices with capacities $s_i$, put capacity one on every cross pair,
+and join the right vertices to a sink with capacities $s_j$. The
+Gale--Ryser cut conditions for saturating all deficits are
+\[
+            \sum_{i\in I}s_i\le\sum_j\min\{s_j,|I|\}
+            \qquad(I\text{ any set on the left}).
+\]
+Indeed, with $I$ on the source side, placing right vertex $j$ on the
+cheaper side costs $\min\{s_j,|I|\}$. If $|I|\le d$, the $d$ added
+right vertices alone contribute $d|I|$. Otherwise the right side equals
+the total deficit. Integral maximum flow~\cite{flow} realizes the cross
+edges, with no parallel edges. Original isolated vertices have deficit
+$d$ and the construction imposes no parity condition on $n$.
+\end{proof}
+
+Suppose a counterexample sequence has $n\to\infty$. Then $d\to\infty$.
+Pass to the regular supergraphs of Lemma~\ref{lem:regular}. We work along
+subsequences and use $o(d)$ uniformly within each of a bounded number of
+sets. For a graph $U$ write $E_\alpha$ for the condition
+\[
+ e_U(S,\overline S)\ge\alpha d\min\{|S|,|\overline S|\}
+                    \qquad(\varnothing\ne S\subsetneq V(U)).
+\]
+Here and below a piece and its vertex set are denoted by the same letter
+when the edges are specified.
+
+\begin{lemma}\label{lem:pieces}
+After taking a subsequence and discarding $o(d)$ vertices, the remaining
+vertices split into at most $\lfloor K_*\rfloor$ pieces. Each has limiting
+order ratio $L=\lim |U|/d$. Its internal graph is induced in the ordinary
+case and consists of the crossing edges of a specified bipartition in the
+two-shore case. The four possibilities are
+\[
+\begin{array}{ccl}
+\mathrm{A1}& L=1 &\text{ordinary},\\
+\mathrm{A2}& L=2 &\text{two shores of size }d+o(d),\\
+\mathrm{B1}& L>2 &\text{two shores of size }(L/2+o(1))d,\\
+\mathrm{B2}& L>1 &\text{ordinary, every cut leaves }\Omega(d|U|)
+                          \text{ internal edges}.
+\end{array}
+\]
+Each internal graph has minimum degree $d-o(d)$ and satisfies $E_\alpha$
+for some fixed $\alpha>0$ depending on the piece.
+\end{lemma}
+\begin{proof}
+Start with $G^*$. For a current piece pass to a subsequence on which its
+minimum boundary ratio converges. Retain a piece with positive limit.
+Otherwise split along a cut of ratio tending to zero. The average loss
+is $o(d)$ on the smaller side and hence also on the larger. If the parent
+has minimum degree $d-o(d)$, both sides have average internal degree
+$d-o(d)$, and hence order at least $d-o(d)$. The cut has $o(d^2)$
+edges. Discard its vertices of cut degree exceeding $\tau d$, where
+$\tau\to0$ slowly enough that their number is $o(d)$. Every surviving
+vertex loses at most $\tau d+o(d)$ neighbors. Each split increases the
+piece count, which cannot reach $\lfloor K_*\rfloor+1$ in order at most
+$K_*d$. Thus only finitely many splits and subsequences are needed.
+
+For each retained piece take limits of $|U|/d$ and of the minimum,
+over its cuts, of the number of edges internal to the two sides divided
+by $d|U|$. Simplicity gives $L\ge1$. Use A1 at $L=1$, and B2 when
+$L>1$ and the second limit is positive. In the remaining case choose a
+bipartition with $o(d^2)$ internal edges. The crossing degree sums on
+the two shores agree. Since all degrees are $d-o(d)$, the shore orders
+differ by $o(d)$. Discard the $o(d)$ vertices of internal shore degree
+above a slowly vanishing multiple of $d$. The crossing minimum is now
+$d-o(d)$, so each shore has at least $d-o(d)$ vertices and $L\ge2$.
+This gives A2 and B1. To check expansion after deletion, take the
+smaller set in the new cut. It was also of size at most half the old order.
+Each of its vertices loses $o(d)$ neighbors to discarded vertices and
+$o(d)$ to omitted same-shore edges. Decreasing $\alpha$ preserves
+$E_\alpha$. Reinstating $o(d)$ vertices in a cut costs at most $o(d^2)$
+edges, so a positive lower bound on internal edges is stable as well.
+\end{proof}
+
+\subsection{Both ends of the normalized spectrum}
+For an internal graph $H$ put $D=\operatorname{diag}(d_v)$,
+$S=D^{-1/2}A_HD^{-1/2}$ and $p_v=\sqrt{d_v/\vol(H)}$, where
+$\vol(T)=\sum_{v\in T}d_v$. Eventually $d/2\le d_v\le d$.
+Ordinary conductance is at least $\alpha$, since the smaller of the two
+volumes is at most $d$ times the smaller cardinality.
+
+\begin{lemma}\label{lem:gap}
+The second largest eigenvalue of $S$ satisfies $1-\lambda_2(S)\ge\alpha^2/2$.
+In B2 there is also a fixed $b_0>0$ with $1+\lambda_{\min}(S)\ge b_0^2/2$.
+\end{lemma}
+\begin{proof}
+For $f\ge0$ supported on at most half the volume, integration of the
+boundary of $\{v:f_v^2>t\}$ gives
+\[
+ \alpha\sum_v d_vf_v^2
+ \le\sum_{uv\in E(H)}|f_u^2-f_v^2|
+ \le\left(2\sum_v d_v f_v^2\sum_{uv\in E(H)}(f_u-f_v)^2\right)^{1/2}.
+\]
+Given $\sum_v d_v f_v=0$, subtract a weighted median and apply this bound
+to the positive and negative parts. Their energies sum to at most the
+original energy. Their squared norms sum to $\sum_v d_v(f_v-t)^2
+\ge\sum_v d_v f_v^2$ for the chosen median $t$. The Rayleigh quotient
+of $I-S$ gives the first inequality.
+
+For B2 let $M=|H|$ and choose $\delta_0>0$ so that every bipartition
+leaves at least $\delta_0 dM$ internal edges. For disjoint $P,N$ with
+$T=P\cup N\ne\varnothing$, divide
+\[
+          2e(P)+2e(N)+e(T,\overline T)
+\]
+by $\vol(T)$. If $|T|\le M/2$, the quotient is at least $\alpha$. If
+$|T|>M/2$ and $|\overline T|\ge\delta_0 M/2$, it is at least
+$\alpha\delta_0/2$. Otherwise completing $P,N$ to a bipartition adds at
+most $d|\overline T|$ internal edges. The quotient is then at least
+$\delta_0$. Take $b_0$ to be the minimum of these three constants.
+
+For the signed level sets of $f$ take the positive and the negative parts
+of $\{v:f_v^2>t\}$. Integrating the last numerator gives
+$|f_u^2-f_v^2|$ on an opposite-sign edge and $f_u^2+f_v^2$ on a
+same-sign edge. Either is at most $|f_u+f_v|(|f_u|+|f_v|)$, also
+when an endpoint is zero. Cauchy--Schwarz now gives
+\[
+ b_0\sum_v d_v f_v^2
+ \le\left(2\sum_v d_v f_v^2\sum_{uv\in E(H)}(f_u+f_v)^2\right)^{1/2}.
+\]
+The signless Rayleigh quotient proves the asserted lower spectral bound.
+This is the signed level-set estimate of Trevisan~\cite{trevisan}.
+\end{proof}
+
+\begin{lemma}\label{lem:walk}
+In each B1 or B2 piece there are fixed odd $\ell\ge3$ and $b>0$ for
+which the walk hypothesis of Theorem~\ref{th:palette} holds.
+\end{lemma}
+\begin{proof}
+Write $M=|V(H)|$ and take $m=M$ in B2 and $m$ equal to the larger
+shore order in B1. In B2, Lemma~\ref{lem:gap} bounds the absolute values
+of the eigenvalues off $p$ by some $\rho<1$. In B1, $E_\alpha$ gives
+connectedness. The eigenvalue $1$ is simple by the zero-energy condition
+in the unsigned quotient. Conjugating by the diagonal matrix of shore
+signs reverses $S$, so $-1$ is also simple, with unit eigenvector
+$p^-_v=\pm p_v$, and all other absolute eigenvalues are at most
+$\rho=1-\alpha^2/2$.
+
+The end factors make a fixed walk length possible. Indeed
+$\|Se_v\|_2^2=\sum_{w\sim v}(d_vd_w)^{-1}\le1/\delta(H)$.
+Inserting the nonextremal part of $S^{\ell-2}$ between $Se_u$ and
+$Se_v$ gives an error at most $\rho^{\ell-2}/\delta(H)$. Here $e_v$
+is the coordinate vector. In B2 the leading entry is $p_up_v\ge1/(2m)$,
+also when $u=v$. For opposite shores and odd $\ell$ the two leading
+entries sum to $p_up_v-p^-_up^-_v=2p_up_v\ge1/M\ge1/(2m)$.
+Choose $\rho^{\ell-2}\le1/(8K_*)$. Since $\delta(H)\ge m/(2K_*)$,
+\[
+       (S^\ell)_{uv}\ge\frac1{4m},\qquad
+       (A_H^\ell)_{uv}\ge\delta(H)^\ell(S^\ell)_{uv}
+                \ge\frac{m^{\ell-1}}{4(2K_*)^\ell}.
+\]
+The second comparison holds term by term, since each normalized walk
+has weight at most $\delta(H)^{-\ell}$.
+\end{proof}
+
+The critical pieces will acquire a few extra vertices. The following
+estimate allows us to choose their palette tolerance in advance.
+\begin{lemma}\label{lem:three}
+In an ordinary graph, let $\mu$ count the largest number of missing
+neighbors in a row, including the row itself. In a two-shore graph count
+missing neighbors in the opposite shore. For every admissible pair,
+\[
+             (A_H^3)_{uv}\ge d_H(u)\bigl(d_H(v)-\mu\bigr).
+\]
+In particular, if $m=(1+o(1))d$, the minimum degree is at least
+$(1-\gamma)d-o(d)$ and $\mu\le\gamma d+o(d)$, the bound is
+$((1-\gamma)(1-2\gamma)-o(1))d^2\ge m^2/4$ for $0<\gamma\le1/8$
+and large $d$.
+\end{lemma}
+\begin{proof}
+For each $x\in N(u)$ at least $d_H(v)-\mu$ choices of $y\in N(v)$ are
+adjacent to $x$. Count $uxyv$. In the ordinary case the same count applies
+on the diagonal $u=v$.
+\end{proof}
+
+\subsection{Chromatic slack in B2}
+For a clique of order $s$ in a B2 piece of order $m$,
+\[
+       s(d+1-s)\ge e_H(C,\overline C)\ge\alpha d\min(s,m-s).
+\]
+If $s\le m/2$ this gives $s\le d+1-\alpha d$. Otherwise $s\le d$
+eventually, since a clique of order $d+1$ would be an isolated proper
+component. Thus $(m-s)/s\ge(m-d)/d$ and
+$s\le d+1-\alpha(m-d)$. Since $m/d\to L>1$, some fixed $\beta>0$
+satisfies $\omega(H)\le(1-\beta)d$. Reed's interpolation
+theorem~\cite{reed}, also proved by King and Reed~\cite{king}, gives an
+absolute $\xi>0$ such that
+\[
+ \chi(H)\le\left\lceil(1-\xi)(\Delta(H)+1)+\xi\omega(H)\right\rceil.
+\]
+Consequently $\chi(H)\le(1-\sigma_i)d$ for some fixed $\sigma_i>0$
+in the $i$th B2 piece.
+\section{Exceptional vertices and one exterior coloring}\label{sec:exterior}
+Call the A1 blocks and the two shores of every A2 piece \emph{critical
+sets}. The sets at the end of Lemma~\ref{lem:pieces} will be called
+\emph{original}. Choose a fixed $\gamma\le1/8$, to be decreased after the
+walk constants and the assignment bounds are fixed. For each discarded
+vertex inspect only its neighbors in the original critical sets. If it
+sees more than $(1-\gamma)d$ vertices of one such set, put it into that
+A1 block or into the shore opposite that set in its A2 piece. There is at
+most one destination, since the sets are disjoint and $2(1-\gamma)>1$.
+
+Write $X$ for the remaining exceptions. We have $|X|=o(d)$. Every
+$x\in X$ has at least $\gamma d-o(d)$ original nonneighbors in
+\emph{each} critical set. In each B1 shore it has at least
+$(L/2-1+o(1))d$ original nonneighbors by the degree bound alone.
+Write $H_i$ for the final induced graph in an ordinary piece and the
+crossing graph in a two-shore piece. Original rows have $d-o(d)$ internal
+neighbors. Every absorbed row has at least $(1-\gamma)d$ of them.
+Thus in A1 and A2, both the largest missing count in the relevant part
+and the largest exterior degree are at most $\gamma d+o(d)$. Only
+$o(d)$ rows were absorbed. In B1 and B2 all exterior degrees are $o(d)$.
+
+Adjoin a new vertex $z$ and form the simple graph
+\[
+   F=\left(G^*-\bigcup_i E(H_i)\right)+\{zx:x\in X\}.
+\]
+At an exception $d_F(x)=d+1$, at $z$ it is $o(d)$, and elsewhere it is
+$d-d_{H_i}(v)$. By Vizing's edge-coloring theorem~\cite{vizing-edge},
+$F$ has a proper edge coloring in a common set $Q$ of $q=d+2$ colors.
+An internal same-shore edge is an edge of $F$. We must distribute the
+incidences of each color across all pieces without losing properness.
+
+\begin{lemma}[Simultaneous balancing]\label{lem:balance}
+Let a graph have a proper edge coloring with color set $Q$, and let
+$\mathcal G$ be disjoint groups of vertices. There is a proper coloring
+with the same palette in which, in each group $U$, the counts $u_U(c)$ of
+vertices incident to color $c$ differ by at most two over $c\in Q$.
+An edge with both ends in $U$ contributes twice.
+\end{lemma}
+\begin{proof}
+Minimize $\sum_{U,c}u_U(c)^2$. Fix colors $i,j$. Their union consists
+of alternating paths and even cycles, apart from isolated vertices.
+Only path ends contribute to $u_U(i)-u_U(j)$. Give each end the sign
+of its incident color. In each group link as many opposite-sign ends
+as possible, using each end at most once. The unlinked ends of any
+group all have the sign of its discrepancy.
+
+Make a multigraph with one vertex for each two-color path and an edge
+for each link. A link between the ends of one path is a loop. The
+maximum degree is two, counting a loop twice. A component containing
+a free end is a chain, possibly a single vertex, with two free ends.
+Interchanging $i,j$ on every path of this chain preserves properness.
+Linked ends cancel, also for links between paths meeting the same group.
+
+If a group has absolute discrepancy $s\ge3$, start at a free end of
+that group. If the other free end is there too, both signs agree and
+the new absolute discrepancy is $|s-4|<s$, including $s=3$.
+Otherwise it falls to $s-2$. At an end in a second group an absolute
+discrepancy $j'\ge1$ changes to $|j'-2|\le j'$.
+An end outside all groups has no cost. The sum of the two color counts
+is fixed in every group, so decreasing the sum of squared discrepancies
+strictly decreases the chosen potential. This proves the lemma.
+\end{proof}
+
+The signed two-set antecedent is~\cite[Lemma~6.1]{conform}. Apply
+Lemma~\ref{lem:balance} once on $F$, taking as groups every whole A1 and
+B2 block and every individual A2 and B1 shore. Each group has total
+exterior incidence $o(d^2)$ by the uniform bounds on original rows and
+the number of absorbed rows. Thus
+\begin{equation}\label{eq:columns}
+     u_U(c)\le q^{-1}\sum_{j\in Q}u_U(j)+2=o(d)
+               \qquad(U\in\mathcal G,\ c\in Q).
+\end{equation}
+Give each $x\in X$ the color of $zx$ and remove $z$ and its star.
+These \emph{markers} are distinct and avoid all genuine incident edge
+colors at their owners. This extends the exceptional-vertex device in
+the proof of~\cite[Theorem~2.6]{conform}. The large exterior degree of
+an exception is why its marker needs a separate placement rule.
+
+\section{Vertex colors, spares and completion}\label{sec:labels}
+At a row $v$ in $H_i$ write $U_v$ for the exterior edge colors. We will
+choose its vertex color $f(v)$ and one spare $s(v)$, pairwise distinct
+from each other and from $U_v$. The internal edge palette will be
+\begin{equation}\label{eq:palette}
+      P_v=Q\setminus\bigl(U_v\cup\{f(v),s(v)\}\bigr),
+      \qquad |P_v|=d_{H_i}(v).
+\end{equation}
+The spare carries the freedom to fix parity or shore balance after the
+vertices have been colored. A spare may coincide with a neighbor's vertex
+color. A vertex color must avoid every adjacent vertex color.
+
+We use the following form of Hall's theorem~\cite{hall}. In a square
+array of order $t$, if every row excludes at most $r$ columns and every
+column excludes at most $s$ rows, then $r+s\le t$ suffices for a perfect
+matching. A nonempty set of at most $t-r$ rows sees at least $t-r$
+columns. A larger set has size greater than $s$ and sees every column.
+Copies of a color are counted separately when they are columns of an
+array.
+
+\subsection{Ordinary expanding pieces}
+Process the B2 pieces in any order. In piece $i$ split each class of
+the coloring from Section~\ref{sec:pieces} into independent groups of size
+at most $C_i=\lceil4K_*/\sigma_i\rceil$. This uses at most
+$\chi(H_i)+m/C_i\le(1-\sigma_i/2)d$ groups, where $m=|V(H_i)|$.
+Because $m/d\to L>1$, we have $m>q$ eventually. Split further into
+exactly $q-|X|$ nonempty groups and use each nonmarker color once.
+A group forbids the exterior colors at its rows and the colors of
+already labeled exterior neighbors. It forbids $o(d)$ colors since its
+size is bounded. For each eligible color the exterior incidence column
+has size $o(d)$ by~\eqref{eq:columns}, and its earlier users are boundedly
+many B2 rows, each of exterior degree $o(d)$. It therefore excludes
+$o(d)$ groups. The square Hall criterion gives a proper assignment.
+In particular no B2 vertex uses a marker.
+
+For an ordinary piece let $b_c$ and $a_c$ count rows already using $c$
+on an exterior edge and on a vertex, respectively. These sets are
+disjoint. The set of colors requiring an odd number of spares is
+\[
+       O=\{c:m-b_c-a_c\text{ is odd}\}.
+\]
+Indeed $\sum_c(m-b_c-a_c)=qm-(dm-2e(H_i))-m=m+2e(H_i)$, so
+$|O|\equiv m\pmod2$. Since $|O|\le q<m$, allocate one spare of each
+color in $O$ and distribute $(m-|O|)/2$ additional pairs of spares
+as evenly as possible over all $q$ colors. Each multiplicity is at most
+$1+2\lceil m/(2q)\rceil\le K_*+3$. Match these $m$ slots to the rows,
+forbidding $U_v$ and $f(v)$ at $v$. Each row excludes $o(d)$ slots and
+each copy of $c$ excludes at most $b_c+a_c=o(d)$ rows. Hall supplies
+the spares. In~\eqref{eq:palette} all supports are even, and row and
+color omissions are $o(d)$. Lemma~\ref{lem:walk} and the ordinary case
+of Theorem~\ref{th:palette} color the edges of $H_i$.
+
+\subsection{Allocating slots on two shores}
+Treat A2 and B1 by the same construction. In one piece let $A,B$ have
+orders $a,b$, with $a,b=(L/2+o(1))d$, and let $h=a-b=o(d)$. To leave
+the supports equal we need the combined numbers of vertex and spare
+slots of color $c$ on $A$ and $B$ to differ by
+\[
+          D_c=h-u_A(c)+u_B(c).
+\]
+The two shores have equal crossing degree sums, so
+$\sum_c(u_A(c)-u_B(c))=dh$ and $\sum_cD_c=2h$. By
+Lemma~\ref{lem:balance} the entries $D_c$ have range at most four and
+mean $2h/q=o(1)$. In particular $|D_c|\le5$ eventually. Set
+$P_+=\sum_cD_c^+$ and $P_-=\sum_cD_c^-$, where
+$x^\pm=\max\{\pm x,0\}$. Both satisfy
+\begin{equation}\label{eq:deviation}
+    P_\pm\le q+o(d),\qquad Z=2a-P_+=2b-P_-\ge0 .
+\end{equation}
+For the inequality, if a fraction $p$ of the entries lie above the mean,
+their total deviation above it is at most $4qp(1-p)\le q$, by comparing
+the averages of the two parts. Negative deviations have the same total,
+and recentering at zero costs at most $2|h|$.
+
+Reserve disjoint color sets for the vertex colors of the two shores.
+In decreasing order of $D_c$ color the first $\lceil q/2\rceil$ columns
+red if $h\ge0$, the first $\lfloor q/2\rfloor$ if $h<0$, and the rest
+blue. The red sum of $D_c$ is at least $h$ by averaging with this
+rounding. Use subscripts $r,t$ for red and blue partial sums. A positive
+blue entry forces each red entry to be at least one. Hence
+$P_{+,t}\le q/2+o(d)<a$ by~\eqref{eq:deviation}. Likewise
+$P_{-,r}\le q/2+o(d)<b$.
+
+Add $Z$ common slots, one on each shore for every unit added to a color.
+The red and blue demands on these units are respectively
+\[
+                 (a-P_{+,r})^+,\qquad (b-P_{-,t})^+ .
+\]
+The first is at most $Z$ since $P_{+,t}\le a$, and the second since
+$P_{-,r}\le b$. When both are positive, their sum is at most $Z$
+because
+\[
+ P_{+,r}+P_{-,t}=P_-+\sum_{c\ {\rm red}}D_c
+                     \ge P_-+h=(P_++P_-)/2 .
+\]
+Meet the demands and distribute the remaining units arbitrarily between
+the two sets. Within each set spread its units evenly. With $z_c$ common
+units at $c$ this gives $D_c^++z_c$ slots on $A$ and $D_c^-+z_c$
+on $B$. The totals are $2a,2b$. Designate $a$ red slots on $A$ and
+$b$ blue slots on $B$ as vertex slots. The rest are spares. Since
+$Z\le2a\le2K_*d$ and the smaller color set has $\lfloor q/2\rfloor$
+members, every per-color, per-shore multiplicity is bounded by a fixed
+$C=C(K_*)$, for example $\lceil4K_*\rceil+8$ for large $d$.
+
+\subsection{Placing the slots across all two-shore pieces}
+First place \emph{all} marker-colored vertex slots on distinct original
+rows of their prescribed shores, before placing any ordinary slots.
+For a marker owned by $x$, restrict the choice to nonneighbors of $x$.
+In A2 there are at least $\gamma d-o(d)$ such original rows, and in B1
+at least $(L/2-1+o(1))d$. On any shore $O(C|X|)=o(d)$ rows have been
+occupied. Its exterior column removes $o(d)$ more. All earlier users
+of this marker other than $x$ are original two-shore rows and have
+$o(d)$ exterior neighbors each. There are boundedly many of them, and
+none lies on the opposite shore of the present piece. Thus a legal
+original row remains. Other exceptions have distinct labels.
+
+Place the ordinary vertex slots by arbitrary bijections on the remaining
+rows, separately on each shore. Among all such assignments minimize the
+sum of the number of incidences $f(v)\in U_v$ and the number of edges
+with equally labeled ends, over the vertices already labeled. Properness
+of the fixed labels shows that any violation has a movable endpoint $u$.
+We give the exclusions for a transposition, following the
+prescribed-multiplicity argument of~\cite[Lemma~3.2]{conform}. Let
+$c=f(u)$, and consider a second movable row $v$ of the same shore.
+\begin{itemize}
+\item To place $c$ at $v$, exclude its exterior column and neighbors
+of all users of $c$. There is no such user on the opposite shore in the
+same piece. Adjacencies within the test shore and from other pieces are
+therefore exterior at the user. There are boundedly many users in each
+piece, and $c$ is ordinary. B2 and original B1 users contribute $o(d)$
+neighbors. Even an absorbed user has only $\gamma d+o(d)$ exterior
+neighbors.
+\item To place $f(v)$ at $u$, exclude slots carrying a color of $U_u$
+or the color of any labeled same-shore or exterior neighbor of $u$.
+Together these forbid at most $2(\gamma d+o(d))$ colors, with at most
+$C$ candidate rows per color. Every possible $f(v)$ belongs to the
+vertex colors of the test shore and is absent across the opposite shore
+of its piece.
+\end{itemize}
+Exclude also $u$, its same-shore neighbors and the at most $C$ copies
+of $c$. Altogether the exclusions have size $O_{K_*}(\gamma d)+o(d)$
+(the fixed B2 class sizes multiply only $o(d)$ terms). There are at least
+$d-o(d)$ movable rows. Choose $\gamma$ small enough that a partner
+remains. The exchange removes a violation at $u$, introduces none, and
+leaves every other potential violation on an edge disjoint from
+$\{u,v\}$ unchanged. This proves the global assignment, including
+same-shore edges and edges between different pieces.
+
+On each shore match the spare slots to the rows. A row forbids at most
+$C(\gamma d+o(d)+1)$ slots, and each color excludes at most
+$u_U(c)+C=o(d)$ rows. Hall applies. The difference of the two slot
+counts is $D_c$, hence~\eqref{eq:palette} has equal shore supports for
+every color. The per-shore column omissions are $o(d)$ and row omissions
+are at most $\gamma d+o(d)+2$ in A2 and $o(d)$ in B1.
+Lemma~\ref{lem:three} supplies $\ell=3$, $b=1/4$ in A2.
+Lemma~\ref{lem:walk} supplies a fixed odd length in B1.
+The bipartite case of Theorem~\ref{th:palette} completes both types.
+
+\subsection{Near-cliques}
+Finish the A1 blocks one by one. Write $m=d+o(d)$ for the enlarged order.
+When $m\le q$, use singleton groups and choose $m$ distinct vertex names
+maximizing their overlap with $O_0=\{c:m-b_c\text{ is odd}\}$. Using the
+names toggles parity on precisely those columns. This leaves
+$\bigl||O_0|-m\bigr|\le m$ odd columns, since $q\le2m$ eventually.
+
+When $m>q$, write $s=m-q=o(d)$. In the complement of $H_i$ the minimum
+degree is at least $m-1-d=s+1$. A maximum matching of size $k<s$ leaves
+at least two unmatched vertices. They have no unmatched neighbors.
+Each matched edge receives at most two incidences from these two
+vertices, since three would give a three-edge augmenting path. Their
+degree sum is therefore at most $2k$, a contradiction. Pair $s$
+nonedges and use the remaining vertices as singletons, giving $q$
+independent groups. Assign all $q$ names, one per group. Each $a_c\le2$
+and there are at most $q<m$ odd columns, regardless of the assignment.
+
+Place the chosen markers on original singleton rows first. At most
+$2s+o(d)=o(d)$ original rows are unavailable by pairing or prior
+placement (take $s=0$ in the singleton case). Each marker misses
+$\gamma d-o(d)$ original rows at its exception. Its exterior column
+and the exterior neighbors of all its earlier users other than its owner
+rule out $o(d)$ more, since these users are boundedly many original rows.
+Only one group in this block carries the name.
+
+The remaining array of groups and ordinary names has order $d+o(d)$.
+A group excludes at most $4\gamma d+o(d)$
+names from the exterior edge colors and labeled exterior neighbors of
+its at most two rows. A name excludes $o(d)$ groups through its edge
+column. Earlier users of that name in other pieces are bounded in number.
+Original users have $o(d)$ exterior neighbors and absorbed users have
+at most $\gamma d+o(d)$. Thus column exclusions are
+$O_{K_*}(\gamma d)+o(d)$. Hall finishes the labels. Distinct groups
+use distinct names, and each pair is independent.
+
+As in the B2 calculation, the final set $O=\{c:m-b_c-a_c\text{ is odd}\}$
+satisfies $|O|\equiv m\pmod2$ and here $|O|\le m$ by construction.
+Use one spare per member of $O$ and distribute $(m-|O|)/2$ pairs over
+all colors. Multiplicities are at most three eventually. A row excludes
+at most $3(\gamma d+o(d)+1)$ slots, and a copy of $c$ excludes at most
+$b_c+a_c=o(d)$ rows. Hall gives the spares. The supports
+in~\eqref{eq:palette} are even, color omissions are $o(d)$ and row
+omissions are at most $\gamma d+o(d)+2$. Lemma~\ref{lem:three} and
+the ordinary case of Theorem~\ref{th:palette} with $\ell=3$ complete A1.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:total}]
+On the fixed subsequence take the limiting cut and clique gaps first.
+They determine the B1 and B2 walk constants, lengths and B2 class bounds.
+Apply Theorem~\ref{th:palette} to these finitely many $(b,\ell)$ and to
+$(1/4,3)$, obtaining fixed positive tolerances. Now fix $\gamma>0$ below
+$1/8$, below (say) one fourth of $\eta(1/4,3)$, and small enough for the
+finitely many Hall and swap bounds above. Then take $d$ large enough for
+every walk and omission estimate and every threshold $m_0(b,\ell)$.
+All vertex colors are proper and all internal edges meet the prescribed
+palettes, hence the combined coloring is a total $q$-coloring of $G^*$.
+Restriction gives one of $G$. Every unbounded counterexample sequence
+would admit this contradiction, which proves existence of $n_0(\varepsilon)$.
+\end{proof}
+\partline{Part II. Realizing prescribed edge palettes}
+\section{Walk counting and a universal circuit network}\label{sec:network}
+We now prove Theorem~\ref{th:palette}. Fix $b>0$ and odd $\ell\ge3$.
+We may take $b\le1$, since each internal position of a walk has at most
+$m$ choices. Constants in this part may depend on $b,\ell$. Form the
+\emph{augmented graph} $B$ on $V(H)\sqcup Q$, with the real edges of
+$H$ and the \emph{requests} $vc$ for $c\in P_v$. We call the original
+vertices rows. An \emph{allowed triangle} consists of a real edge $uv$
+and the two requests $uc,vc$. A partition into allowed triangles is
+precisely the required coloring.
+
+An edge set is \emph{balanced} if the real and request degrees agree at
+every row and the request degree of each color is even in the ordinary
+case, or has equal contributions from the two shores in the bipartite
+case. Balance is preserved by disjoint union and subtraction of a
+balanced subset. In particular $B$ and each allowed triangle are balanced.
+A balanced set need not contain a triangle. For instance, the edges
+$12,34$ together with the requests $1a,3a,2b,4b$ form a six-cycle.
+A path joining $1$ to $3$ can supply both requests for $a$, provided
+another path supplies the requests for $b$ and frees one common color
+at all four vertices (Figure~\ref{fig:switch}). The paths must be
+available before we know which balanced set will remain.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ row/.style={circle,draw=black!80,fill=white,inner sep=1.9pt,minimum size=5.5mm},
+ col/.style={rectangle,draw=inkblue,fill=white,inner sep=2.0pt,minimum size=5.3mm},
+ port/.style={draw=inkblue,->,line width=.8pt},
+ req/.style={dashed,draw=black!68,line width=.7pt},
+ real/.style={draw=black,line width=1.15pt},
+ private/.style={line width=1.0pt},
+ tinyrow/.style={circle,fill=black,inner sep=1.35pt}]
+ \begin{scope}
+ \node[row] (x) at (0,0.67) {$x$};
+ \node[col] (i) at (2.05,0.67) {$i$};
+ \node[row] (y) at (2.05,-0.67) {$y$};
+ \node[col] (j) at (0,-0.67) {$j$};
+ \draw[port] (x)--(i); \draw[port] (i)--(y);
+ \draw[port] (y)--(j); \draw[port] (j)--(x);
+ \node at (1.025,-2.20) {\small (a) Buffered square};
+ \end{scope}
+ \begin{scope}[xshift=4.25cm]
+ \node[row] (u1) at (0,.62) {$1$};
+ \node[row] (u2) at (0,-.62) {$2$};
+ \node[row] (u3) at (4.20,.62) {$3$};
+ \node[row] (u4) at (4.20,-.62) {$4$};
+ \node[col] (ca) at (2.10,1.52) {$a$};
+ \node[col] (cb) at (2.10,-1.52) {$b$};
+ \draw[real] (u1)--(u2); \draw[real] (u3)--(u4);
+ \draw[req] (u1)--(ca)--(u3); \draw[req] (u2)--(cb)--(u4);
+ \foreach \yy/\one/\two/\midcol/\stylecol/\side in
+     {.62/u1/u3/a/tealpath/below,-.62/u2/u4/b/umberpath/above}{
+   \node[tinyrow] (k) at (1.4,\yy) {};
+   \node[tinyrow] (w) at (2.8,\yy) {};
+   \draw[private,inkblue] (\one)--node[\side,font=\scriptsize] {$z$} (k);
+   \draw[private,\stylecol] (k)--node[\side,font=\scriptsize] {$\midcol$} (w);
+   \draw[private,inkblue] (w)--node[\side,font=\scriptsize] {$z$} (\two);
+ }
+ \node at (2.10,-2.20) {\small (b) Physical circuit and its private paths};
+ \end{scope}
+\end{tikzpicture}
+\caption{In (a) cells $(x,i),(y,j)$ exchange labels via the output arcs
+$i\to y,j\to x$. For a downward move $j=i_d$ is the buffer.
+In (b) the vertical matching edges and
+the four dashed requests form $J_f$. The horizontal paths show their
+colors before the switch. Interchanging $z,a$ above and $z,b$ below frees
+$z$ for both matching edges.}\label{fig:switch}
+\end{figure}
+
+\subsection{How many paths survive exclusions?}
+Fixing the first neighbor leaves at most $m^{\ell-2}$ walks for fixed
+ends. Thus $\delta(H)\ge bm$, $bm\le q\le(1+\eta)m$, and both shores
+have size at least $bm$ in the bipartite case. Forbidding $s$ values at
+one internal position costs at most $sm^{\ell-2}$ walks. A forbidden
+real graph of maximum degree $s$ costs at most $\ell sm^{\ell-2}$.
+An internal step has at most $ms$ choices and $\ell-3$ other free
+coordinates, an end step at most $s$ choices for its neighbor, with
+shores prescribed in the bipartite case. Removing nonrequired
+coincidences costs $O_\ell(m^{\ell-2})$ walks in all and leaves simple
+paths or rooted cycles. Every closed three-walk is an oriented triangle.
+
+\begin{proposition}[Universal absorption]\label{prop:absorb}
+Fix $0<a<1/4$ and $C<\infty$. For $\eta$ sufficiently small and $m$
+sufficiently large, let $D\subseteq B$ have maximum degree at most
+$Cm^{1-a}$. There is an edge set $R\subseteq B-E(D)$ of maximum degree
+$o(m)$ such that $R\cup J$ decomposes into allowed triangles for every
+balanced $J\subseteq D$, including $J=\varnothing$.
+\end{proposition}
+We first give a network in which the choice of a balanced subgraph affects
+only which circuits are used. Physical vertices and palettes enter in
+Section~\ref{sec:physical}. All formal arcs below are numbered copies,
+including parallel arcs. A circuit is a closed directed trail.
+
+\begin{lemma}[Cube routing]\label{lem:cube}
+On $2^h$ positions the coordinate matchings of the binary cube in the order
+$1,\ldots,h,h,\ldots,1$ realize every permutation by optional exchanges.
+The same schedule routes sets of $r$ distinct labels at each position
+between any two states with the same global label counts. A set operation
+on a matched pair redistributes its labels, preserving their combined
+multiplicities, distinctness and the two sizes.
+\end{lemma}
+\begin{proof}
+For a permutation, make a bipartite multigraph on the input and output
+pairs of coordinate $1$, with one edge per token joining its two pairs.
+It is 2-regular. Color each even cycle alternately, including cycles of
+two parallel edges. A first exchange puts one token of each color in
+the corresponding half, at both boundaries. Recurse within each half
+and undo the output exchange. The zero-dimensional case is the identity.
+A bijection on selected positions of equal cardinality extends to a
+permutation by matching the complements.
+
+For sets, draw arcs from input pairs to labels and from labels to output
+pairs, with multiplicity $w\in\{1,2\}$ when a label occurs there. To
+choose one half, give each arc the interval
+$[\lfloor w/2\rfloor,\lceil w/2\rceil]$, require $r$ units at each input
+and output pair, and conserve flow at each label. The half-flow $w/2$ is
+feasible. Subtract the integral lower bounds and use a supersource and a
+supersink for the resulting integral demands. Integral flow~\cite{flow}
+then gives an integral choice. The complementary flow chooses the other
+half. A label of multiplicity two occurs once in each half. Each new
+position has $r$ distinct labels. Conservation at every label gives equal
+input and target counts \emph{within each half}, so recursion applies to
+each independently. Restoring the boundary pairs proves the claim.
+\end{proof}
+
+The cube schedule and the routing of distinct label sets are from
+Chen, Folz and Shan~\cite[Lemma~5.1]{overfull}. Their
+Lemma~5.2 supplies the bucket coloring, prefix padding and layered
+port method used next. We specify a five-arc circuit and a buffered
+square implementation to bound both the number of circuits through an
+arc and the degree at a physical vertex.
+
+\begin{lemma}[Circuit list]\label{lem:list}
+Let $D^*$ be a loopless directed multigraph on $O(m)$ vertices with
+maximum total degree $O(m^{1-a})$. There is an auxiliary directed
+multigraph $T$ and a fixed list of circuits of length at most five in
+$D^*\cup T$ such that every balanced directed selection $S\subseteq D^*$
+admits a partition of $E(T)\sqcup E(S)$ by listed circuits. Here directed
+balance means equal indegree and outdegree at every vertex. Each old-arc
+circuit contains just that old arc and its two old endpoints. Each other
+circuit visits at most one old vertex, once. Each auxiliary arc touches a
+new vertex and appears in $O(1)$ circuits. Moreover
+\[
+ |V(T)\setminus V(D^*)|=O(m^{1-a/2}),\quad
+ |E(T)|=O(m^{2-a}\log^2m),\quad
+ \Delta(T)=O(m^{1-a/2}\log^2m).
+\]
+\end{lemma}
+\begin{proof}
+An empty arc set needs no network. Otherwise distribute the old vertices
+evenly among $N$ buckets, with $N$ a power of two in
+$[m^{1-a/2},2m^{1-a/2}]$. Write $g(u)$ for the new vertex of $u$'s
+bucket. Put a copy of the buckets on each side of a bipartite multigraph
+and represent $e=u\to v$ by the edge from the tail bucket of $u$ to the
+head bucket of $v$. Its maximum degree $r$ is $O(m^{1-a/2})$, since a
+bucket contains $O(m^{a/2})$ old vertices. Color these edges properly
+with $r$ labels. Indeed, fill the deficits on the equal sides to obtain
+an $r$-regular multigraph. Counting incident edges verifies Hall's
+condition, so removing perfect matchings in succession gives the coloring.
+Use a new vertex for each label.
+
+\smallskip\noindent\emph{The choice at an old arc.}
+For each arc $e=u\to v$ with label $i$, list
+\[
+             u\longrightarrow v\longrightarrow g(v)\longrightarrow i
+                      \longrightarrow g(u)\longrightarrow u .
+\]
+Supply the four auxiliary arcs in this circuit and the four reverse
+copies. List a digon for each forward/reverse pair. When $e\notin S$,
+choose the four digons. When $e\in S$, choose the five-circuit.
+In the latter case the remaining ports, in order, are
+\[
+           g(v)\to v,\quad i\to g(v),\quad g(u)\to i,\quad u\to g(u).
+\]
+If $g(u)=g(v)$ the circuit returns to the same bucket and the middle
+links run in opposite directions. All numbered copies are still distinct.
+At an old vertex the free arcs on its link to its bucket occur equally
+often in the two directions by directed balance. Summing over the bucket
+gives equal numbers of free input and output label ports there. For each
+label the global input and output counts agree. Proper bucket coloring
+makes each label set at a boundary distinct.
+
+\smallskip\noindent\emph{Ports at an old vertex.}
+At $u$, index the potential forward ports $u\to g(u)$ and the potential
+backward ports $g(u)\to u$ in two lists, padding with absent positions
+to equal power-of-two length at least two. Route a bijection of the
+selected positions by Lemma~\ref{lem:cube}. At every intermediate time
+supply both arc directions at every position and list their local digon.
+Across each scheduled coordinate step list a digon from the forward arc
+at a position to the backward arc at either successor (stay or exchange).
+At the input and output boundaries use only actual ports. Select the
+transition digons on the active routes. An active intermediate position
+uses its backward arc on arrival and its forward arc on departure.
+At all other intermediate positions select the local digon. This covers
+the free boundary arcs and the entire intermediate supply.
+
+\smallskip\noindent\emph{Ports between buckets and labels.}
+At a bucket $x$ there are $t_x$ active real labels at each boundary.
+Introduce $r$ padding labels and activate exactly the first $r-t_x$
+at $x$ at each end. Each possible padding cell has a forward input and
+a backward output arc. Pair them directly when inactive. The buckets
+now carry sets of size $r$ in $p=2r$ primary columns. Every padding
+label has the same counts at both ends, because it occurs precisely in
+the buckets whose deficit reaches its index. Apply the set routing in
+Lemma~\ref{lem:cube}.
+
+For a scheduled pair of rows $x,y$ realize its redistribution by a
+fixed sequence of disjoint squares. Give each primary column $i$ two
+buffer columns $i_d,i_u$. At both boundaries of this row-pair operation
+$i_d$ is occupied only below and $i_u$ only above. For each primary
+label moving down, exchange its upper entry with the lower flag in $i_d$.
+In the next layer exchange each upward mover with its upper flag in
+$i_u$. The primary columns now agree with their targets. Every buffer
+has one flag, and the number of upper flags is unchanged since equal
+numbers of primary labels moved each way. Restore the designated flags
+by routing a permutation on buffer columns, padding their number to a
+power of two with singly occupied columns. When two flags differ in
+height a transposition is one square exchange. Equal flags may stay.
+All row pairs of the coordinate step use the same column schedule.
+
+A stage consumes forward arcs of active input cells and backward arcs
+of active output cells. Keeping cell $(x,i)$ uses a digon. Exchanging
+$(x,i),(y,j)$ consumes four arcs in the order
+$x\to i\to y\to j\to x$, as in Figure~\ref{fig:switch}(a).
+List both diagonals of each scheduled square and all stationary choices.
+Allocate both signs at every intermediate cell. Its incoming stage uses
+the backward sign and its outgoing stage the forward sign if active,
+and an inactive cell uses its own digon. Use the actual bucket and
+padding ports at the outer boundaries. At the local beginning and end
+of each buffer operation supply only the prescribed forward and backward
+signs at the occupied positions. Thus all available arc copies and
+prospective circuits are fixed independently of the active labels.
+
+Each cell lies in at most one square per layer. Each signed copy has
+boundedly many stationary, local and exchange options. The time layers
+require new arc copies on the same vertices. They use $O(Nr)$ cells in
+$O(\log(2N)\log(2r))$ layers, and only $O(N+r)$ new vertices. The old
+ports cost $O((1+d_{D^*}(u))\log m)$ at $u$. At a bucket their sum is
+$O((m^{a/2}+r)\log m)$, including isolated positions. The board degree
+at a bucket or label is $O((r+N)\log^2m)$. Total cost is
+\[
+       O\bigl(Nr\log^2m+|E(D^*)|\log m+m\log m\bigr).
+\]
+These estimates give the stated size and congestion. The listed circuits
+are the five-circuits, digons and squares described above. Each meets the
+old vertices as asserted, and the routing decisions partition the
+specified arc copies.
+\end{proof}
+\section{Physical trails and private switches}\label{sec:physical}
+We prove Proposition~\ref{prop:absorb}. The lift, its five endpoint types,
+the replacement of each auxiliary arc by one trail, the bounded-load
+argument and the switches at individual color visits follow Chen, Folz
+and Shan~\cite[Section~5.2]{overfull}. We give the construction for the
+circuit list of Lemma~\ref{lem:list}.
+
+\subsection{Lifting a balanced remainder}
+Use cyclic roles $A\to B'\to Q\to A$. In the bipartite case $A,B'$
+are the shores. Direct a real edge from $A$ to $B'$ and each request in
+the indicated cyclic direction. In the ordinary case create two formal
+roles $v_A,v_{B'}$ for each real vertex $v$. An edge $uv$ of $D$ offers
+the alternatives $u_A\to v_{B'}$ and $v_A\to u_{B'}$. A request $vc$
+offers $v_{B'}\to c$ and $c\to v_A$. The resulting directed multigraph
+$D^*$ has $O(m)$ vertices and maximum total degree $O(m^{1-a})$.
+
+For every balanced $J\subseteq D$ there is a balanced directed selection
+using exactly one alternative per edge of $J$. In the bipartite case
+row balance and equal shore counts give conservation at each of the three
+roles. In the ordinary case pair the real incidences bijectively with
+the requests at each row and pair the request incidences at each color.
+Following the pairings partitions the edges into closed trails. Between
+two successive real edges one traverses two requests through a color.
+Orient a trail cyclically, assigning its real tails to $A$ and its real
+heads to $B'$. On revisiting a row we use the role specified by that
+visit. The lifted closed trails prove conservation at every formal vertex.
+
+\subsection{Embedding the auxiliary arcs}
+Use Lemma~\ref{lem:list} on $D^*$. Map its new vertices injectively into
+$Q$, possible since there are $o(m)$ of them and $q\ge bm$. A new image
+can coincide with an old color. Project the two copies of an ordinary
+row to the same physical vertex. Every auxiliary arc has at least one
+color endpoint, giving the five types
+\[
+       Q\to Q,\quad B'\to Q,\quad A\to Q,\quad Q\to A,\quad Q\to B'.
+\]
+We realize each auxiliary arc $e$ once, by a directed trail $P_e$
+following cyclic roles. From a color tail start at that color. From a
+$B'$-tail choose an incident request, and from an $A$-tail choose a
+real edge to a neighbor followed by a request there. This gives a
+prefix ending at some color $i$. Build a suffix beginning at $j$
+backwards from the head. Use zero edges for a color, one request for
+an $A$-head, and a request followed in forward order by a real edge
+for a $B'$-head. Join the prefix and suffix
+by the segment
+\[
+                     i\longrightarrow x_A\longrightarrow y_{B'}
+                         \longrightarrow j .
+\]
+There are $\Omega(m^2)$ choices for $(x,y)$, even if $i=j$. A linear
+number of possible $x$ admit $i$, and each has at least $bm-\eta m$
+neighbors admitting $j$. Each outer choice has at least $bm$ neighbors
+or palette colors. A trail with $k$ free coordinates thus has
+$\Omega(m^k)$ possible realizations before sparse exclusions.
+
+Embed greedily. Within every prospective circuit containing $e$, require
+the free real rows to be distinct from all its prescribed and previously
+chosen rows, across both formal roles. A shared endpoint of consecutive
+trails is a single visit. A circuit through an old real edge has two
+distinct prescribed rows. Every other circuit has at most one prescribed
+row, and any repeated bucket is a color. Only $O(1)$ rows are forbidden
+by the circuits containing an arc. Within a trail choose free coordinates
+distinct whenever needed for distinct edges, allowing coincident
+prescribed colors. All new edges have a free endpoint.
+
+Here is the degree accounting for this embedding and for the switches
+below. There are $O(m^{2-a}\log^2m)$ arcs and circuits. The number of
+prescribed incidences at a vertex is $O(m^{1-a/2}\log^2m)$, also after
+identifying two row roles or a new and an old color. Charge a constant
+number of units to each prescribed occurrence for all of its uses in its
+trail and subsequent switches. Likewise charge a sufficiently large
+constant, depending on $\ell$, at each free choice for all later uses
+forced by that choice. This is possible because each arc occurs in
+boundedly many circuits, each of bounded length, and each switch has
+bounded size. An occurrence of a circuit color thus already pays for
+its use along its private path. Subsequent free choices stop at load
+$m^{1-a/8}$, up to the last constant charge. The total charges imply
+that the number of vertices ever excluded at this threshold is
+\[
+       O\bigl(m^{1-7a/8}\log^2m\bigr)=o(m).
+\]
+All prescribed loads are $o(m^{1-a/8})$ per vertex. Used augmented
+edges and $D$ consequently form a forbidden graph of maximum degree
+$o(m)$. In a block of $k$ free coordinates a forbidden edge with a free
+endpoint rules out $o(m^k)$ tuples, by exposing the other endpoint first
+and excluding its $o(m)$ forbidden neighbors. This also covers
+coincidences costing a free coordinate. We obtain edge-disjoint trails,
+all disjoint from $D$, and preserve this accounting during the switches.
+
+\subsection{One switch for each listed circuit}
+For a listed circuit $f$ replace each auxiliary arc by its trail and keep
+its physical old edge if present. The result $J_f$ is a closed trail
+whose real rows occur once each. The real edges therefore form a matching.
+At \emph{each visit} to a color $c$ pair the preceding and following
+rows. These pairs partition the rows even when $c$ occurs several times.
+Both endpoints admit $c$ and, in the bipartite case, lie on opposite
+shores. This pairing can cross the pairing defined by the matching.
+
+Choose a common color $z$ for all rows of $J_f$, distinct from its
+circuit colors, such that the requests from those rows to $z$ are
+available outside $D$, all trails and earlier switches. The freely
+chosen common color $z$ also obeys the load cap $m^{1-a/8}$ and is
+charged now for the \emph{entire} switch. There are at least
+$q-O_\ell(\eta m)-o(m)$ choices. Reserve its requests at the endpoints.
+For each visit pair $x,y$ with color $c$ choose a simple length-$\ell$
+path from $x$ to $y$ in $H$. Its interior must avoid every row of
+$J_f$, earlier interiors of this switch and vertices at the cap.
+Interior vertices must admit both $z,c$ with both requests unused.
+At any position these constraints remove $O_\ell(\eta m)+o(m)$ rows.
+Forbidden real edges have maximum degree $o(m)$, including real edges
+reserved for other paths. The counting estimates of
+Section~\ref{sec:network} lose at most
+$O_\ell(\eta m^{\ell-1})+o(m^{\ell-1})$ walks, giving a choice for
+small enough $\eta$. Charge each new interior row as it is chosen.
+
+Give successive path edges the colors $z,c,z,\ldots,z$. Define $R_f$
+to consist of the real path edges and the requests consumed by this
+coloring. It decomposes into its colored triangles. For the other
+state, interchange $z$ and $c$ along each path and put $z$ on every
+matching edge of $J_f$. At each interior row the two requests are the
+same in either state. At each endpoint the path acquires precisely the
+request $c$ from $J_f$, and its matching edge uses the freed request
+$z$. Thus $R_f\cup J_f$ also decomposes. The $R_f$ are edge-disjoint
+from one another, all replacement trails and $D$.
+
+Let $R$ consist of all replacement trails and all $R_f$. Given $J$,
+lift it and choose a circuit partition $\mathcal S$ by
+Lemma~\ref{lem:list}. Each selected old alternative represents a distinct
+edge of $J$ and every auxiliary arc has exactly one owner. Hence, as
+sets of physical edges,
+\begin{equation}\label{eq:owners}
+ \bigsqcup_{f\in\mathcal S} E(J_f)
+   =\Bigl(\bigsqcup_{e\in E(T)} E(P_e)\Bigr)\sqcup E(J).
+\end{equation}
+Use the second state for $f\in\mathcal S$ and the first state for the
+other gadgets. An unselected gadget uses only its own $R_f$. Identity
+\eqref{eq:owners} proves exact coverage even though prospective circuits
+share trails. The degree accounting gives $\Delta(R)=o(m)$. Taking the
+empty selection of old edges also proves that $R$ decomposes by itself.
+This completes Proposition~\ref{prop:absorb}.
+
+\section{Fractional weights and a locally controlled matching}\label{sec:fraction}
+When sparse balanced sets are removed from the augmented graph, row
+degrees and the parity or shore conditions persist. In this section let
+$B_0$ denote a remaining graph with these properties. Keep $m,Q$ and
+the shores fixed. Suppose that both the row and column omissions are at
+most $hm$, per shore for a bipartite column, and that every admissible
+pair in the remaining real graph has at least $(b/2)m^{\ell-1}$ walks.
+We will use $h\le2\eta$. All estimates are uniform for sufficiently
+small $h$ in terms of $b,\ell$.
+
+\begin{lemma}\label{lem:weights}
+There are nonnegative weights on the allowed triangles of $B_0$, each at
+most $C_0/m$ for some $C_0=C_0(b,\ell)$, summing to one on every
+augmented edge.
+\end{lemma}
+\begin{proof}
+At each real edge distribute unit mass uniformly among the colors
+allowed at both ends. A common list has between $q-2hm$ and $q$ colors.
+A remaining request $vc$ has at least $d_H(v)-hm\ge q-2hm$
+contributing neighbors, with $H$ here denoting the remaining real graph.
+Thus the mass at $vc$ lies between $(q-2hm)/q$ and $q/(q-2hm)$.
+Let $\rho_{vc}$ be one minus that mass, and set it to zero on absent
+requests. Then $\|\rho\|_\infty=O_b(h)$ and $\sum_c\rho_{vc}=0$ at
+each row, since its real degree is its palette size.
+
+\smallskip\noindent\emph{Ordinary graph.}
+At a fixed root $v$, transport its negative residuals to its positive
+ones, splitting mass if necessary. A transfer of size $t$ from $i$ to
+$j$ must subtract $t$ from the received mass at $vi$ and add it at
+$vj$. Take all oriented closed simple walks of length $\ell$ at $v$
+whose interiors admit $i,j$. Both colors are allowed at the root.
+The walk bounds give $\Omega_{b,\ell}(m^{\ell-1})$ choices. Distribute
+$t/2$ uniformly over these walks. On each walk add its share to color
+$j$ on odd steps and subtract it on even steps, with the reverse changes
+to $i$. Real edge totals are preserved. At each interior incidence the
+signs cancel, and the first and last signs agree at the root. This
+delivers exactly $t$.
+
+For a fixed edge and color each root transfers at most
+$\|\rho\|_\infty$ involving that color. With an endpoint as root at
+most $O_\ell(m^{\ell-2})$ walks use the edge, and with another root
+at most $O_\ell(m^{\ell-3})$ do, by fixing the two endpoint positions.
+For $\ell=3$ each triangle at the root gives two orientations.
+At an endpoint there are at most $2m$ such walks through the
+edge, and at any other root at most two. In particular, the sum over
+all roots changes a single edge-color weight in absolute value by at most
+\[
+   O_{b,\ell}\!\left(h\,
+       \frac{2m^{\ell-2}+m\,m^{\ell-3}}{m^{\ell-1}}\right)=O_{b,\ell}(h/m).
+\]
+Allowed weights started at least $1/q$ and at most $1/(q-2hm)$.
+As $q=\Theta_b(m)$, the corrected weights are positive and $O_{b,\ell}(1/m)$.
+
+\smallskip\noindent\emph{Bipartite graph.}
+We give the margin correction and contraction of
+Chen, Folz and Shan~\cite[Section~5]{overfull}, combining the two shore
+corrections in one array. Write $A_0,B'_0$ for the shores and $s,t$ for
+their sizes, both $\Omega_b(m)$. For color $c$ the residual totals on
+the shores agree, say $M_c$, by equal supports and the contributions of
+each triangle. Set
+\begin{equation}\label{eq:array}
+     F_{xyc}=\frac{\rho_{xc}}{t}+\frac{\rho_{yc}}{s}-\frac{M_c}{st}
+                  \qquad(x\in A_0,\ y\in B'_0).
+\end{equation}
+Summing over $y$ gives $\rho_{xc}$ and summing over $x$ gives
+$\rho_{yc}$. Since $\sum_c M_c=0$, also $\sum_c F_{xyc}=0$ for each
+pair. Every entry is $O_b(\|\rho\|_\infty/m)$.
+
+Temporarily allow all colors on a real edge. Distribute $F_{xyc}$ evenly
+over all length-$\ell$ walks from $x$ to $y$, adding the share with
+alternating signs along the traversals. Cancellation occurs at each
+interior \emph{position}, also on a walk repeating edges or revisiting
+an endpoint. Both ends gain the required margin. For each pair the
+walks are the same for all colors, so all real edge totals are fixed.
+The share per traversal is $O_{b,\ell}(\|\rho\|_\infty/m^\ell)$.
+A fixed edge occurs $O_\ell(m^{\ell-1})$ times over all walks with
+varying endpoints, by fixing its position and orientation. Thus a
+single edge-color adjustment is at most $C_1\|\rho\|_\infty/m$ in
+absolute value.
+
+Erase adjustments in forbidden colors and share their signed sum equally
+over the common list on the same edge. At an allowed request $vc$,
+erasure affects at most $hm$ neighbors that forbid $c$. On any
+incident edge, at most $2hm$ erased adjustments are shared among at
+least $q-2hm$ colors. Since $v$ has $O(m)$ incident edges, the new
+residual norm is at most $C_2h\|\rho\|_\infty$. Real edge totals,
+row sums and equality of the two color margins persist. Choose
+$C_2h\le1/2$ and iterate. The series is absolutely convergent
+entrywise, all residuals tend to zero, and the total correction per
+entry is $O_{b,\ell}(h/m)$. The initial lower bound $1/q$ again gives
+positivity for small $h$, and the upper bound gives $C_0/m$.
+\end{proof}
+
+\begin{lemma}\label{lem:matching}
+Under the hypotheses of Lemma~\ref{lem:weights} there is a packing
+of allowed triangles leaving a remainder $L$ with
+$\Delta(L)=O(m^{1-\kappa})$, where $\kappa=1/1000$. This controls
+degrees at both rows and colors.
+\end{lemma}
+\begin{proof}
+Use the weights $w$ of Lemma~\ref{lem:weights}. Put
+$M=\lfloor m/(2\max(1,C_0))\rfloor$. Independently retain each
+allowed triangle with probability $Mw\le1/2$ and form the 3-uniform
+hypergraph $\calH$ on augmented edges with these triangles as triples.
+The degree at each hypergraph vertex has mean $M=\Theta(m)$.
+The Chernoff bound for deviation $m^{2/3}$ is
+$2\exp(-\Omega(m^{1/3}))$. A union bound over $O(m^2)$ vertices fixes
+a sample with all degrees in $[M-m^{2/3},M+m^{2/3}]$. Put
+$D_0=\lceil M+m^{2/3}\rceil$. Two distinct augmented edges determine
+at most one triangle, so the maximum codegree is at most one.
+
+Apply Ehard, Glock and Joos~\cite[Theorem~1.2]{matching}. In their
+notation take $\delta=1/2$, $r=3$ and
+$\epsilon=\delta/(50r^2)=1/900$. The maximum degree is at most $D_0$
+and the codegree is at most $1\le D_0^{1-\delta}$. For each augmented
+vertex $v$ use the nonnegative real weight $\omega_v$ of a triple
+equal to the number of its augmented edges incident to $v$.
+Its values are $0,2$. Write $\mathcal W=\{\omega_v:v\in V(B_0)\}$.
+All augmented degrees are $\Omega_b(m)$ by the walk bound at rows and
+the column omission bound at colors. Double counting gives
+\[
+ \omega_v(E(\calH))=d_{B_0}(v)(M\pm m^{2/3})
+       \ge \|\omega_v\|_\infty D_0^{3/2}
+\]
+for large $m$. The two size conditions in the published theorem hold
+since $e(\calH)=O(m^3)$ and $|\mathcal W|=O(m)$ are at most
+$\exp(D_0^{\epsilon^2})$. The theorem gives one matching $\mathcal M$
+such that, simultaneously for all tests,
+\[
+      \omega_v(\mathcal M)=(1\pm D_0^{-\epsilon})
+                                     \,\omega_v(E(\calH))/D_0 .
+\]
+The left side counts precisely the covered incidences at $v$. Subtracting
+from $d_{B_0}(v)=O(m)$ leaves
+$O(m^{2/3}+m^{1-1/900})=O(m^{1-1/1000})$ at every vertex.
+\end{proof}
+
+\section{A sampled reservoir and exact completion}\label{sec:reserve}
+We finish the proof of Theorem~\ref{th:palette}. The order of sampling,
+balancing, and completion with a third-vertex load cap is that of
+Chen, Folz and Shan~\cite[Section~5]{overfull}. Lemma~\ref{lem:matching}
+supplies the local error estimate needed at the end.
+
+Set $a=\kappa/10$ and $p=m^{-a}$. Independently select each edge of
+the augmented graph $B$ with probability $p$ to obtain $D'$. For
+$\eta\le b/8$ every augmented edge lies in at least $c m$ allowed
+triangles with $c=c(b)>0$. A real edge has at least $q-2\eta m$
+common colors. For a request $vc$ at least $d_H(v)-\eta m$ neighbors
+admit $c$. For a \emph{fixed} edge, the pairs of other edges in these
+triangles are disjoint. Let $t(e)$ count triangles on $e$ whose other
+two edges lie in $D'$. Their indicators are independent with probability
+$p^2$. Chernoff bounds and a union bound give a sample such that
+\begin{equation}\label{eq:sample}
+ \Delta(D')=O(pm),\qquad
+ t(e)\ge(c/2)p^2m\qquad(e\in E(B)).
+\end{equation}
+Indeed the failure bounds are exponentially small in $pm$ and $p^2m$
+respectively, and there are only $O(m^2)$ tests.
+
+Complete each edge of $D'$ to a triangle using two previously unused
+edges outside $D'$. Cap the number of uses of any third vertex at
+$\lceil Cpm\rceil$. There are $O(pm^2)$ anchor edges, hence fewer
+than $cm/2$ saturated vertices for $C$ sufficiently large depending on
+$b$. At a vertex the total occupied degree is at most
+$2\Delta(D')+2\lceil Cpm\rceil$, counting anchored triangles and
+third-vertex uses. The previously used edges and $D'$ exclude only
+$O(pm)$ more third vertices at the two endpoints. The greedy choices
+exist, and their union $D$ contains $D'$, is balanced and has maximum
+degree $O(pm)$.
+
+Apply Proposition~\ref{prop:absorb} to $D$ and remove $D$ and its
+edge-disjoint universal absorber $R$. Both decompose, so all balances
+persist. The row and color omissions are now at most $(\eta+o(1))m$
+and the walk count at each admissible pair loses only $o(m^{\ell-1})$
+by the forbidden-edge estimate in Section~\ref{sec:network}. Thus we
+may use $h\le2\eta$ and the walk constant $b/2$ in
+Lemmas~\ref{lem:weights} and~\ref{lem:matching}. The resulting triangle
+packing leaves $L$ of maximum degree $O(m^{1-\kappa})$ outside $D\cup R$.
+
+For each edge of $L$, real edge or request, complete it to a triangle
+by two unused edges of $D'$. Cap third-vertex uses at
+$\lceil m^{1-\kappa/2}\rceil$. At most
+$O(m^{2-\kappa}/m^{1-\kappa/2})=O(m^{1-\kappa/2})$ vertices can
+reach the cap. At either endpoint the previously used reservoir degree
+is $O(\Delta(L)+m^{1-\kappa/2})$. Both losses are
+\[
+                 O(m^{1-\kappa/2})=o(p^2m),
+                 \qquad p^2m=m^{1-\kappa/5}.
+\]
+Every edge therefore retains a choice in~\eqref{eq:sample}. The edges
+still uncovered outside $R$ form a subset $J\subseteq D$. Subtract
+$R$ and all triangles used from $B$ to see that $J$ is balanced.
+Proposition~\ref{prop:absorb} decomposes $R\cup J$, completing every
+real edge and request exactly once.
+
+For the quantifiers, fix $b,\ell$, then $\kappa,a$ and the constant in
+$\Delta(D)\le Cm^{1-a}$ from the first greedy completion. Fix
+$\eta>0$ sufficiently small for the
+common lists, path counts, load construction, positivity and contraction
+above. Finally take $m_0$ sufficiently large for the finite list of
+asymptotic estimates, including the two size bounds in the matching
+theorem. This proves Theorem~\ref{th:palette}.
+\section{Obstructions and further directions}\label{sec:remarks}
+\subsection{Which conditions the examples distinguish}
+In the difference coloring of $K_{2^k}$, give $xy$ color $x+y$ in
+$\mathbb F_2^k$. For distinct nonzero colors $a,b$ the components of
+their union are the four-point cosets of $\langle a,b\rangle$.
+One can retain this obstruction with $q=\Delta+2$ and bounded
+omissions. Take the vertices of $\mathbb F_4^j$, of order $m=4^j$,
+and partition the nonzero vectors into triples $u,\omega u,\omega^2u$
+for a primitive cube root $\omega$. Delete the triangle on each
+triple, inserting zero into one triangle to make a four-cycle.
+This deletes a two-factor. The three edge differences of each triangle
+are precisely its three vectors, so each color loses at most two edges
+after the insertion. For fixed $a,b$, only boundedly many of their
+squares have been damaged. In each of two intact squares delete one
+$b$-edge and at one of its endpoints replace the palette request $a$
+by $b$. Each support is still even, each row omits at most three
+colors and each column at most eight. The maximum degree is $m-3$ and
+$q=m-1$. The two selected endpoints have no alternating $a,b$ path
+between them in the initial coloring. Yet the graph misses at most
+four neighbors per row counting itself, so Lemma~\ref{lem:three}
+and Theorem~\ref{th:palette} realize the target palettes for large $j$.
+On an even alternating path an exchange sends the two ends in opposite
+directions. On an odd path it sends both in the same direction, as in
+Figure~\ref{fig:switch}. Three demands $a\to b$, $b\to c$, $c\to a$
+have zero net flow and admit no partition into inverse pairs.
+
+For the necessity of shore equality, take $K_{s,s}$ with even $s$,
+using colors $0,\ldots,s+1$. On each shore let rows $2j,2j+1$ omit
+the two colors $2j,2j+1$ ($0\le j<s/2$). In \emph{both} rows of the
+first pair on the left replace omission $0$ by omission $s$.
+Every row requests $s$ colors, each total support is even and there
+are at most four omissions per column. Each cross pair has $s^2$
+three-step walks. The support sizes on the two shores differ by two
+for colors $0$ and $s$, which precludes their realization by matchings.
+
+The walk condition permits very nonuniform codegrees. In the
+lexicographic blow-up $P[K_t]$ of the Petersen graph, $n_H=10t$ and
+$d=4t-1$. Rows in the same bag have $4t-2$ common neighbors, whereas
+rows in distinct nonadjacent bags have $t$. The prediction based on
+density alone would be $(2/5)^2(10t)=8t/5$ to first order. To see
+directly that the walk hypothesis holds, fix the bags of two endpoints.
+The Petersen graph has diameter two, so there is a sequence of three
+steps between the bags, each staying in its bag or moving across a base
+edge. The two intermediate vertices can be chosen in at least
+$(t-2)^2$ ways for $t\ge3$, avoiding equality at consecutive positions.
+This also works for coincident endpoints. Thus an all-pairs walk lower
+bound does not impose whole-piece common-neighbor typicality.
+
+There is also a numerical obstruction to a direct use of a dense
+triangle-decomposition theorem. The augmented host has even degrees
+and $3e(H)$ edges. Since it has twice as many requests as real edges
+and $Q$ is independent, any untyped triangle decomposition would
+automatically consist of allowed triangles. But for $n_H=|V(H)|$
+the host has $n_H+q$ vertices and minimum degree at most
+$\min\{2\Delta(H),n_H\}$. Since $q\ge\Delta(H)$, its relative minimum
+degree is at most
+\[
+       \frac{\min\{2\Delta(H),n_H\}}{n_H+q}\le\frac23 .
+\]
+At $n_H=2\Delta(H)$ and $q\sim\Delta(H)$ the fraction in the display is
+$2/3+o(1)$, with equality at $2/3$ for full palettes on $K_{s,s}$ with
+$q=s$. Barber, K\"uhn, Lo and Osthus~\cite[Theorem~1.4(ii)]{barber}
+give the sufficient threshold $9/10+\epsilon$ for triangle-divisible
+hosts of sufficiently large order. This comparison uses the full order
+$n_H$ also when $m$ denotes just the larger bipartite shore.
+
+\subsection{Sublinear maximum degree}
+Theorem~\ref{th:total} leaves open the general regime $\Delta=o(n)$.
+In the proof, bounding $n/\Delta$ bounds the number of pieces and makes
+it possible to fix all walk lengths and palette tolerances on one
+subsequence. Extending the argument to an unbounded ratio would require
+control of these parameters or a different treatment of the interfaces.
+
+\subsection{Finite verification}
+The accompanying program \texttt{scripts/verify\_general\_total\_coloring.py}
+checks finite examples with integer and rational arithmetic. Its tests
+include one regular completion for each labeled graph of orders two through five,
+three glued total colorings, shore slot allocations of both imbalance
+signs, rooted triangle corrections, and a contraction on unequal shores.
+For fixed small circuit lists it checks the two decompositions of each
+physical switch and the equality~\eqref{eq:owners} for multiple balanced
+selections. These embeddings use a private row or color for each free
+choice. The bounded-load embedding in an arbitrary host, convergence of
+the fractional correction, the quantitative matching conclusion and the
+asymptotic threshold are proved in the text.
+
+\subsection*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problems
+on total coloring graphs of linear maximum degree, directed the proof
+strategy, and take responsibility for the content of the paper. AI assistants
+(Codex and Antigravity) contributed to proof exploration, verification
+scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{barber} B. Barber, D. K\"uhn, A. Lo and D. Osthus,
+\href{https://doi.org/10.1016/j.aim.2015.09.032}{Edge-decompositions of
+graphs with high minimum degree}, \emph{Adv. Math.} \textbf{288} (2016),
+337--385.
+
+\bibitem{behzad} M. Behzad, \emph{Graphs and their chromatic numbers},
+Ph.D. thesis, Michigan State University, 1965.
+
+\bibitem{overfull} G. Chen, F. Folz and S. Shan,
+A sharp form of the Overfull Conjecture, preprint, November 2026.
+\href{https://arxiv.org/abs/2611.32763v2}{arXiv:2611.32763v2}.
+
+\bibitem{conform} G. Chen, F. Folz and S. Shan,
+A proof of the Conformability Conjecture, preprint, December 2026.
+\href{https://arxiv.org/abs/2612.08238v1}{arXiv:2612.08238v1}.
+
+\bibitem{dalal} A. Dalal, J. McDonald and S. Shan,
+\href{https://doi.org/10.1002/jgt.23268}{Total coloring graphs with large
+maximum degree}, \emph{J. Graph Theory} \textbf{110} (2025), no.~3, 249--262.
+
+\bibitem{matching} S. Ehard, S. Glock and F. Joos,
+\href{https://doi.org/10.1017/S0963548320000280}{Pseudorandom hypergraph
+matchings}, \emph{Combin. Probab. Comput.} \textbf{29} (2020), no.~6, 868--885.
+
+\bibitem{flow} L. R. Ford, Jr. and D. R. Fulkerson,
+\href{https://doi.org/10.4153/CJM-1956-045-5}{Maximal flow through a
+network}, \emph{Canad. J. Math.} \textbf{8} (1956), 399--404.
+
+\bibitem{hall} P. Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On
+representatives of subsets}, \emph{J. London Math. Soc.} \textbf{s1-10}
+(1935), no.~1, 26--30.
+
+\bibitem{henderschedt} O. Henderschedt, J. McDonald and S. Shan,
+Total coloring graphs with large minimum degree, preprint, 2025.
+\href{https://arxiv.org/abs/2507.05548}{arXiv:2507.05548}.
+
+\bibitem{hilton} A. J. W. Hilton and H. R. Hind,
+\href{https://doi.org/10.1016/0012-365X(93)90329-R}{The total chromatic
+number of graphs having large maximum degree}, \emph{Discrete Math.}
+\textbf{117} (1993), nos.~1--3, 127--140.
+
+\bibitem{king} A. D. King and B. A. Reed,
+\href{https://doi.org/10.1002/jgt.21858}{A short proof that $\chi$ can be
+bounded $\epsilon$ away from $\Delta+1$ toward $\omega$},
+\emph{J. Graph Theory} \textbf{81} (2016), no.~1, 30--34.
+Published online in 2015.
+
+\bibitem{molloy} M. Molloy and B. Reed,
+\href{https://doi.org/10.1007/PL00009820}{A bound on the total chromatic
+number}, \emph{Combinatorica} \textbf{18} (1998), no.~2, 241--280.
+
+\bibitem{peng} Q. Peng and P. Wu, Total coloring $K_r$-free graphs of
+linear maximum degree, preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24987795}{doi:10.5281/zenodo.24987795}.
+
+\bibitem{reed} B. Reed, $\omega$, $\Delta$, and $\chi$,
+\emph{J. Graph Theory} \textbf{27} (1998), no.~4, 177--212.
+
+\bibitem{trevisan} L. Trevisan,
+\href{https://doi.org/10.1137/090773714}{Max Cut and the smallest eigenvalue},
+\emph{SIAM J. Comput.} \textbf{41} (2012), no.~6, 1769--1786.
+
+\bibitem{vizing-edge} V. G. Vizing, On an estimate of the chromatic class
+of a $p$-graph, \emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+
+\bibitem{vizing-total} V. G. Vizing,
+\href{https://doi.org/10.1070/RM1968v023n06ABEH001252}{Some unsolved problems
+in graph theory}, \emph{Russian Math. Surveys} \textbf{23} (1968), no.~6,
+125--141.
+\end{thebibliography}
+\end{document}

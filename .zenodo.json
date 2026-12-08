@@ -1,0 +1,38 @@
+{
+  "title": "Total coloring graphs of linear maximum degree",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "For every fixed positive epsilon, every sufficiently large finite simple graph of order n and maximum degree at least epsilon times n has a total coloring with at most its maximum degree plus two colors. The minimum degree and clique number are unrestricted. A regular completion and a sparse-cut decomposition reduce the problem to four types of pieces. Simultaneous balancing of one exterior edge coloring allows the vertex colors and unused colors to be chosen with even ordinary supports or equal bipartite shore supports. A self-contained variant of the prescribed-palette theorem of Chen, Folz and Shan completes each piece using odd walks, triangle absorption and a pseudorandom hypergraph matching.",
+  "keywords": [
+    "total coloring",
+    "prescribed edge palettes",
+    "odd walks",
+    "triangle decomposition"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "Correspondence may be addressed to Qian Peng at qianpeng@student.unimelb.edu.au."
+}

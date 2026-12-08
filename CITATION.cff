@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using its results or the accompanying verifier."
+type: software
+title: "Total coloring graphs of linear maximum degree"
+version: "1.0.0"
+date-released: "2026-12-09"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - total coloring
+  - prescribed edge palettes
+  - odd walks
+  - triangle decomposition
+preferred-citation:
+  type: unpublished
+  title: "Total coloring graphs of linear maximum degree"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  date-released: "2026-12-09"
+  version: "1.0.0"
